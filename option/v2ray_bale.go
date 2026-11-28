@@ -25,7 +25,7 @@ type V2RayBaleOptions struct {
 	// when WorkerHost is empty; "en-US,en;q=0.9" otherwise.
 	AcceptLanguage string `json:"accept_language,omitempty"`
 
-	// Path is the WebSocket upgrade path. Default "/w".
+	// Path is the WebSocket upgrade path. Default "/ws/".
 	Path string `json:"path,omitempty"`
 
 	// Headers are additional headers set on the WebSocket upgrade.
