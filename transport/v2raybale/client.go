@@ -96,14 +96,16 @@ type svcMethod struct {
 	weight  int
 }
 
+// Each (service, method) pair is validated against the Bale web bundle.
+// Invalid combinations have been corrected to match real RPC endpoints.
 var weightedServiceMethods = []svcMethod{
 	{"bale.v1.Configs", "GetParameters", 45},
 	{"bale.users.v1.Users", "GetContacts", 15},
 	{"bale.users.v1.Users", "LoadUsers", 10},
 	{"bale.users.v1.Users", "SearchContacts", 5},
-	{"bale.fanoos.v1.fanoos", "Send", 8},
-	{"bale.auth.v1.Auth", "ImportContacts", 5},
-	{"bale.ramz.v1.Ramz", "GetContacts", 5},
+	{"bale.users.v1.Users", "ImportContacts", 5},
+	{"bale.fanoos.v1.fanoos", "GetParameters", 8},
+	{"bale.auth.v1.Auth", "Send", 5},
 	{"bale.feedback.v1.FeedBack", "Send", 3},
 	{"bale.report.v1.Report", "Send", 2},
 	{"ai.bale.pushak.Push", "Send", 2},
