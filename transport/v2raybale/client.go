@@ -555,12 +555,10 @@ func (c *baleConn) SetWriteDeadline(t time.Time) error { return c.w.conn.SetWrit
 func (c *baleConn) NeedAdditionalReadDeadline() bool { return true }
 func (c *baleConn) Upstream() any                    { return c.w.conn }
 
-// pinger mimics Bale's production web client: one warm-up ping within the
-// first 20–30 seconds, then pings at 25s ±3s. Uses the package-level PRNG
-// for jitter; a write failure means the upstream connection is gone and the
-// goroutine exits so the connection can be reaped.
+// pinger matches Bale Web: 10-second ping interval with 1-second jitter.
+// Initial delay is 5-10 seconds before the first ping.
 func (c *baleConn) pinger() {
-	initial := 20*time.Second + time.Duration(randInt63n(int64(10*time.Second)))
+	initial := 5*time.Second + time.Duration(randInt63n(int64(5*time.Second)))
 	select {
 	case <-time.After(initial):
 	case <-c.done:
@@ -575,9 +573,9 @@ func (c *baleConn) pinger() {
 			_ = c.Close()
 			return
 		}
-		jitter := time.Duration(randInt63n(6000))*time.Millisecond - 3*time.Second
+		jitter := time.Duration(randInt63n(2000))*time.Millisecond - 1*time.Second
 		select {
-		case <-time.After(25*time.Second + jitter):
+		case <-time.After(10*time.Second + jitter):
 		case <-c.done:
 			return
 		}
