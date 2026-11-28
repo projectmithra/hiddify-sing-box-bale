@@ -156,6 +156,10 @@ func NewUTLSClient(ctx context.Context, logger logger.ContextLogger, serverAddre
 	var tlsConfig utls.Config
 	tlsConfig.Time = ntp.TimeFuncFromContext(ctx)
 	tlsConfig.RootCAs = adapter.RootPoolFromContext(ctx)
+	// Enable TLS session caching so resumed connections present a session
+	// ticket, matching real browser behavior. Without this, every connection
+	// performs a full TLS handshake, which is a distinguishing signal.
+	tlsConfig.ClientSessionCache = utls.NewLRUClientSessionCache(64)
 	if !options.DisableSNI {
 		tlsConfig.ServerName = serverName
 	}
