@@ -231,14 +231,12 @@ func NewClient(ctx context.Context, dialer N.Dialer, serverAddr M.Socksaddr, opt
 	}
 	headers.Set("Accept-Language", acceptLanguage)
 
-	// Protocol headers are Bale-specific; allow override so the same
-	// transport can be retargeted at Bale protocol look-alikes without
-	// editing source.
-	baleProto := options.BaleProto
-	if baleProto == "" {
-		baleProto = "1"
+	// X-Bale-Proto removed: dead code from early development. Real Bale
+	// web client does not send this header. If a future Bale update
+	// requires it, re-enable via BaleProto option.
+	if options.BaleProto != "" {
+		headers.Set("X-Bale-Proto", options.BaleProto)
 	}
-	headers.Set("X-Bale-Proto", baleProto)
 
 	wsSubproto := options.WebSocketSubprotocol
 	if wsSubproto == "" {
